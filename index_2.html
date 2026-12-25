@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catatan Berat Badan</title>
+<meta name="claude:search" content="Pencatat berat badan harian dengan grafik tren, rata-rata 7 hari, target, catatan per tanggal, dan riwayat. A weight tracker with a trend chart.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff0f6;--card:#fff;--ink:#4a1830;--mut:#8a4f68;--line:#f6cfe0;--acc:#be185d;--on:#fff;--avg:#7c3aed;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#2a0f1c;--card:#3a1729;--ink:#ffe8f1;--mut:#d8a8bd;--line:#5c2a43;--acc:#f9a8d4;--on:#3b0a22;--avg:#c4b5fd}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#2a0f1c;--card:#3a1729;--ink:#ffe8f1;--mut:#d8a8bd;--line:#5c2a43;--acc:#f9a8d4;--on:#3b0a22;--avg:#c4b5fd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1.25rem 1rem}
+h1{font-size:1.1rem;margin:0}#now{font-size:3.6rem;font-weight:900;line-height:1.1}
+p{margin:.25rem 0;color:var(--mut)}section{background:var(--card);border-radius:1rem;padding:1rem;margin-top:1rem}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}label{flex:1;min-width:8rem;font-size:.85rem;color:var(--mut)}
+input,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.5rem .7rem}
+input{width:100%}button{cursor:pointer;font-weight:700}button.main,button[aria-pressed="true"]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+:focus-visible{outline:3px solid var(--avg)}svg{width:100%;height:auto;display:block}svg text{fill:var(--mut);font-size:11px}
+li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;border-top:1px solid var(--line);padding:.5rem 0}ul{list-style:none;padding:0;margin:0}
+li small{display:block;color:var(--mut)}
+</style></head><body><main>
+<h1>Berat badanku</h1>
+<div id="now">–</div>
+<p id="sum">Memuat catatan…</p>
+<section>
+<div class="row"><label>Tanggal<input type="date" id="d"></label><label>Berat (kg)<input id="w" inputmode="decimal" placeholder="55,5"></label></div>
+<div class="row"><label>Catatan (opsional)<input id="n" maxlength="80" placeholder="mens, belum BAB, habis lari"></label></div>
+<div class="row"><button class="main" id="save" disabled>Simpan berat</button></div>
+<p id="msg" role="status"></p>
+</section>
+<section>
+<div class="row" id="range"><button data-r="30" aria-pressed="true">30 hari</button><button data-r="90">90 hari</button><button data-r="0">Semua</button></div>
+<div id="chart"></div>
+<p>Garis utuh: timbangan harian. Garis putus-putus: rata-rata 7 hari. Garis titik: target.</p>
+<div class="row"><label>Target (kg)<input id="t" inputmode="decimal"></label><button id="saveT" disabled style="align-self:end">Simpan target</button></div>
+</section>
+<section><strong>Riwayat</strong><ul id="list"></ul></section>
+</main>
+<script>
+const $=i=>document.getElementById(i),KEY="bb-v1";
+let data={},range=30,db=null,base="";
+const today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$("d").value=today;
+const f=v=>v.toFixed(1).replace(".",",");
+const day=s=>Date.parse(s)/864e5;
+const short=s=>new Date(s+"T00:00").toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"2-digit"});
+function el(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+function render(){
+  const all=Object.keys(data).filter(k=>k!=="target").sort().map(k=>({date:k,kg:+data[k].kg,note:data[k].note||""}));
+  const target=data.target?+data.target.kg:null;
+  if(document.activeElement!==$("t"))$("t").value=target?f(target):"";
+  const last=all[all.length-1];
+  $("now").textContent=last?f(last.kg)+" kg":"–";
+  if(last){
+    const diff=last.kg-all[0].kg;
+    $("sum").textContent=(diff>0?"Naik ":"Turun ")+f(Math.abs(diff))+" kg sejak "+short(all[0].date)+(target?(last.kg>target?". Sisa "+f(last.kg-target)+" kg ke target.":". Target tercapai."):".");
+  }else $("sum").textContent="Belum ada catatan. Isi beratmu hari ini.";
+  all.forEach(p=>{const near=all.filter(q=>day(q.date)<=day(p.date)&&day(q.date)>day(p.date)-7);p.avg=near.reduce((s,q)=>s+q.kg,0)/near.length});
+  chart(range?all.filter(p=>day(p.date)>day(today)-range):all,target);
+  const ul=$("list");ul.textContent="";
+  all.slice().reverse().forEach(p=>{
+    const li=el("li",""),info=el("span",short(p.date)+": "+f(p.kg)+" kg");
+    if(p.note)info.append(el("small",p.note));
+    const b=el("button","Hapus");
+    b.onclick=()=>{if(b.textContent==="Hapus"){b.textContent="Yakin hapus?";return}write(p.date,null)};
+    li.append(info,b);ul.append(li)});
+}
+function chart(pts,target){
+  if(!pts.length){$("chart").innerHTML="<p>Grafik muncul setelah ada catatan.</p>";return}
+  const v=pts.flatMap(p=>[p.kg,p.avg]).concat(target?[target]:[]);
+  const lo=Math.floor(Math.min(...v)-.5),hi=Math.ceil(Math.max(...v)+.5);
+  const a=day(pts[0].date),span=day(pts[pts.length-1].date)-a;
+  const x=p=>span?34+(day(p.date)-a)/span*276:172,y=k=>10+(hi-k)/(hi-lo)*170;
+  let s='<svg viewBox="0 0 320 205" role="img" aria-label="Grafik berat badan">';
+  for(let i=0;i<5;i++){const k=lo+(hi-lo)*i/4;s+=`<line x1="34" x2="310" y1="${y(k)}" y2="${y(k)}" stroke="var(--line)"/><text x="0" y="${y(k)+4}">${f(k)}</text>`}
+  if(target)s+=`<line x1="34" x2="310" y1="${y(target)}" y2="${y(target)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="2 4"/>`;
+  const line=k=>pts.map(p=>x(p)+","+y(p[k])).join(" ");
+  s+=`<polyline fill="none" stroke="var(--acc)" stroke-width="2.5" points="${line("kg")}"/><polyline fill="none" stroke="var(--avg)" stroke-width="2" stroke-dasharray="6 4" points="${line("avg")}"/>`;
+  pts.forEach(p=>s+=`<circle cx="${x(p)}" cy="${y(p.kg)}" r="3.5" fill="var(--acc)"><title>${p.date}: ${f(p.kg)} kg</title></circle>`);
+  s+=`<text x="34" y="200">${short(pts[0].date)}</text><text x="310" y="200" text-anchor="end">${short(pts[pts.length-1].date)}</text></svg>`;
+  $("chart").innerHTML=s;
+}
+async function write(key,val){
+  try{
+    if(db){const ref=db.doc(base+"/"+key);await(val?ref.set(val):ref.delete())}
+    else{val?data[key]=val:delete data[key];localStorage.setItem(KEY,JSON.stringify(data));render()}
+    $("msg").textContent=val?"Tersimpan.":"Terhapus.";
+  }catch(e){$("msg").textContent="Gagal menyimpan. Coba lagi sebentar."}
+}
+const num=i=>{const n=parseFloat($(i).value.replace(",","."));return n>=25&&n<=250?n:null};
+$("save").onclick=()=>{const kg=num("w"),d=$("d").value;if(!kg||!d){$("msg").textContent="Isi tanggal dan berat yang benar, contoh 55,5.";return}write(d,{kg,note:$("n").value.trim()});$("w").value=$("n").value=""};
+$("saveT").onclick=()=>{const kg=num("t");if(kg)write("target",{kg});else $("msg").textContent="Target belum benar."};
+$("range").onclick=e=>{if(!e.target.dataset.r)return;range=+e.target.dataset.r;[...$("range").children].forEach(b=>b.setAttribute("aria-pressed",b===e.target));render()};
+const ready=()=>{$("save").disabled=$("saveT").disabled=false};
+(async()=>{
+  try{
+    const c=window.claude;
+    const [store,user]=c?await Promise.all([c.use("db"),c.use("user")]):[];
+    if(store&&user){
+      base="data/users/"+await user.id();db=store;
+      db.collection(base).onSnapshot(s=>{data={};s.docs.forEach(d=>data[d.id]=d.data());render();ready()},()=>{$("sum").textContent="Catatan gagal dimuat. Buka ulang halamannya."});
+      return;
+    }
+  }catch(e){}
+  try{data=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  render();ready();$("msg").textContent="Catatan hanya tersimpan di browser ini.";
+})();
+</script></body></html>

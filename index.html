@@ -1,109 +1,279 @@
-<!doctype html>
-<html lang="id"><head>
+<!DOCTYPE html>
+<html lang="id">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Catatan Berat Badan</title>
-<meta name="claude:search" content="Pencatat berat badan harian dengan grafik tren, rata-rata 7 hari, target, catatan per tanggal, dan riwayat. A weight tracker with a trend chart.">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f9f5f8">
+<title>Slimmy — Jurnal nutrisi & kesehatan</title>
 <style>
-:root{color-scheme:light;--bg:#fff0f6;--card:#fff;--ink:#4a1830;--mut:#8a4f68;--line:#f6cfe0;--acc:#be185d;--on:#fff;--avg:#7c3aed;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#2a0f1c;--card:#3a1729;--ink:#ffe8f1;--mut:#d8a8bd;--line:#5c2a43;--acc:#f9a8d4;--on:#3b0a22;--avg:#c4b5fd}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#2a0f1c;--card:#3a1729;--ink:#ffe8f1;--mut:#d8a8bd;--line:#5c2a43;--acc:#f9a8d4;--on:#3b0a22;--avg:#c4b5fd}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
-main{max-width:34rem;margin:auto;padding:1.25rem 1rem}
-h1{font-size:1.1rem;margin:0}#now{font-size:3.6rem;font-weight:900;line-height:1.1}
-p{margin:.25rem 0;color:var(--mut)}section{background:var(--card);border-radius:1rem;padding:1rem;margin-top:1rem}
-.row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}label{flex:1;min-width:8rem;font-size:.85rem;color:var(--mut)}
-input,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.5rem .7rem}
-input{width:100%}button{cursor:pointer;font-weight:700}button.main,button[aria-pressed="true"]{background:var(--acc);color:var(--on);border-color:var(--acc)}
-:focus-visible{outline:3px solid var(--avg)}svg{width:100%;height:auto;display:block}svg text{fill:var(--mut);font-size:11px}
-li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;border-top:1px solid var(--line);padding:.5rem 0}ul{list-style:none;padding:0;margin:0}
-li small{display:block;color:var(--mut)}
-</style></head><body><main>
-<h1>Berat badanku</h1>
-<div id="now">–</div>
-<p id="sum">Memuat catatan…</p>
-<section>
-<div class="row"><label>Tanggal<input type="date" id="d"></label><label>Berat (kg)<input id="w" inputmode="decimal" placeholder="55,5"></label></div>
-<div class="row"><label>Catatan (opsional)<input id="n" maxlength="80" placeholder="mens, belum BAB, habis lari"></label></div>
-<div class="row"><button class="main" id="save" disabled>Simpan berat</button></div>
-<p id="msg" role="status"></p>
+:root{--bg:#f9f5f8;--paper:#fff;--ink:#312435;--muted:#796d80;--line:#efe5ed;--accent:#a94b79;--accent-dark:#89345e;--rose:#f8e4ee;--lilac:#eee8fa;--lav:#785caa;--sage:#e7f1e9;--green:#47795c;--shadow:0 3px 16px #58314b07;--r:20px;--sidebar:245px;color-scheme:light;font:15px/1.5 "Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #a98bc8;outline-offset:2px}button:disabled{opacity:.5;cursor:not-allowed}a{color:var(--accent-dark)}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,38px);letter-spacing:-1.4px;line-height:1.14}h2{font-size:19px;letter-spacing:-.4px}h3{font-size:15px}small,.sub,.hint{color:var(--muted)}.sub{font-size:14px}.hint{font-size:12px;line-height:1.55}.muted{color:var(--muted)}.num{font-variant-numeric:tabular-nums}.app{min-height:100vh}.sidebar{width:var(--sidebar);position:fixed;inset:0 auto 0 0;border-right:1px solid var(--line);background:var(--paper);display:flex;flex-direction:column;padding:28px 20px;z-index:5}.brand{display:flex;align-items:center;gap:11px;padding:4px 7px 29px}.brandmark{display:grid;place-items:center;background:var(--accent);color:#fff;border-radius:15px;width:43px;height:43px;font-size:23px;font-weight:800;transform:rotate(-5deg)}.brand strong{font-size:24px;line-height:1.1;letter-spacing:-1px}.brand small{display:block;font-size:11px;letter-spacing:.3px}.nav{display:grid;gap:5px}.nav button{display:flex;gap:12px;align-items:center;text-align:left;border:0;background:none;color:var(--muted);padding:13px 14px;border-radius:13px;font-weight:600}.nav button.active{color:var(--accent-dark);background:var(--rose)}.nav button:hover:not(.active){background:var(--bg)}.navicon{font-size:20px;width:24px;text-align:center;line-height:1}.sidebarfoot{margin-top:auto;border:1px solid var(--line);padding:14px;border-radius:15px}.sidebarfoot strong{font-size:13px;display:block}.sidebarfoot small{font-size:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#66a178;margin-right:6px}.main{margin-left:var(--sidebar);padding:30px clamp(20px,4vw,54px) 45px;max-width:1700px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:27px}.topbar>div:first-child{min-width:0}.eyebrow{font-size:12px;font-weight:700;color:var(--accent-dark);letter-spacing:.5px;margin-bottom:6px}.top-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}.btn{border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);padding:10px 15px;font-weight:650;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}.btn:hover{border-color:#d8b5c8;background:var(--bg)}.btn.primary{background:var(--accent);color:white;border-color:var(--accent)}.btn.primary:hover{background:var(--accent-dark)}.btn.soft{background:var(--rose);border-color:transparent;color:var(--accent-dark)}.btn.ghost{border:0;background:none;padding:8px;color:var(--muted)}.btn.tiny{font-size:12px;padding:7px 10px}.btn.danger{color:#ad394f}.datebar{display:flex;gap:5px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:3px}.datebar button{border:0;background:none;padding:7px 10px;border-radius:8px;font-size:20px;color:var(--muted)}.datebar button:hover{background:var(--rose)}.datebar input{width:140px;border:0;background:none;text-align:center;padding:5px;color:var(--ink);font-size:13px;font-weight:600}.page{display:none}.page.active{display:block;animation:appear .25s ease}@keyframes appear{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:16px}.metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:21px;box-shadow:var(--shadow);min-width:0}.metric{min-height:152px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}.metrichead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);font-weight:600}.metricicon{width:34px;height:34px;display:grid;place-items:center;background:var(--rose);color:var(--accent-dark);border-radius:11px;font-size:17px;font-weight:700}.metric:nth-child(2) .metricicon{background:var(--lilac);color:var(--lav)}.metric:nth-child(3) .metricicon{background:var(--sage);color:var(--green)}.metric:nth-child(4) .metricicon{background:#f7eddf;color:#97692d}.value{font-size:clamp(23px,2.7vw,32px);line-height:1.15;font-weight:760;letter-spacing:-1.1px;overflow-wrap:anywhere}.unit{font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:3px}.metric .hint{min-height:32px}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.cardhead h2{margin-bottom:2px}.split{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);margin-bottom:16px}.hero{background:linear-gradient(125deg,#fbe8f1,#f4eafa 75%);border:1px solid #eedce9;box-shadow:none;min-height:218px}.hero h2{font-size:21px}.heroenergy{display:flex;align-items:center;gap:22px;margin-top:12px}.ring{width:132px;aspect-ratio:1;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) var(--pct,0%),#ffffffad 0);position:relative}.ring:before{content:"";position:absolute;inset:12px;background:#f8edf5;border-radius:50%}.ring>div{position:relative;text-align:center;line-height:1.25}.ring strong{display:block;font-size:23px;letter-spacing:-.5px}.ring small{font-size:11px}.herotext{flex:1;min-width:0}.herotext .value{font-size:29px}.energyrows{display:grid;gap:9px;margin-top:13px}.energyrows>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}.pill{display:inline-flex;align-items:center;gap:4px;border-radius:100px;padding:4px 9px;font-size:11px;font-weight:650;background:var(--rose);color:var(--accent-dark)}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}.bar-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;height:190px;align-items:end;margin-top:15px}.bar-col{height:100%;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}.bar-space{flex:1;width:100%;display:flex;align-items:end;justify-content:center;position:relative;border-bottom:1px solid var(--line)}.bar-pair{display:flex;justify-content:center;align-items:flex-end;gap:3px;height:100%;width:100%;max-width:47px}.bar{width:40%;border-radius:6px 6px 0 0;min-height:0;background:var(--accent);transition:height .25s}.bar.need{background:#e3d7ef}.bar.partial{background:#d3a8be}.bar-value{font-size:10px;color:var(--muted);white-space:nowrap;min-height:14px}.bar-label{font-size:11px;color:var(--muted)}.bar-col.today .bar-label{font-weight:bold;color:var(--accent-dark)}.statlines{display:grid;gap:13px}.statline{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}.statline:last-child{border:0;padding-bottom:0}.statline strong{font-size:17px;white-space:nowrap}.info{background:var(--bg);border:1px solid var(--line);padding:12px 14px;border-radius:12px;color:var(--muted);font-size:13px;line-height:1.55}.warning{background:#fff1e4;border-color:#eedaca;color:#77532e}.empty{padding:30px 10px;text-align:center;color:var(--muted);font-size:14px}.empty .emptyicon{font-size:26px;background:var(--rose);border-radius:14px;width:52px;height:52px;display:grid;place-items:center;margin:0 auto 9px;color:var(--accent-dark)}.list{display:grid}.list-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);min-width:0}.list-row:last-child{border-bottom:0}.list-row .grow{flex:1;min-width:0;overflow-wrap:anywhere}.list-row strong{display:block}.list-row small{display:block;font-size:12px}.item-icon{width:39px;height:39px;border-radius:11px;background:var(--rose);flex:none;display:grid;place-items:center;font-size:18px}.item-icon.lilac{background:var(--lilac)}.item-icon.sage{background:var(--sage)}.item-icon.sand{background:#f7eddf}.row-actions{display:flex;gap:3px;align-items:center}.row-actions .btn{padding:7px;font-size:12px}.mealgroup{border-bottom:1px solid var(--line);padding:14px 0}.mealgroup:first-child{padding-top:0}.mealgroup:last-child{border-bottom:0;padding-bottom:0}.mealhead{display:flex;align-items:center;gap:10px}.mealhead .grow{flex:1;min-width:0}.mealhead small{font-size:12px}.meal-items{margin-left:49px}.meal-items .list-row{gap:8px}.meal-items .list-row:last-child{padding-bottom:0}.meal-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.macro{padding:12px 8px;border-radius:11px;background:var(--bg)}.macro strong{display:block;font-size:18px}.macro small{font-size:11px}.waterbar{display:flex;gap:4px;margin:15px 0}.waterbar span{flex:1;height:28px;border-radius:6px;background:#eef0f7}.waterbar span.filled{background:#b0b9de}.watercontrol{display:flex;gap:8px;align-items:center;justify-content:space-between}.watercontrol .btn{width:42px;height:39px;padding:0;font-size:23px}.weight-canvas{display:block;width:100%;height:250px}.weight-canvas.compact{height:200px}.chart-wrap{position:relative;min-height:160px}.chart-empty{display:flex;align-items:center;justify-content:center;min-height:160px;color:var(--muted);font-size:14px;text-align:center}.seg{display:flex;background:var(--bg);border:1px solid var(--line);padding:3px;border-radius:10px;gap:3px}.seg button{padding:6px 10px;border:0;background:none;border-radius:7px;color:var(--muted);font-size:12px;font-weight:600}.seg button.active{background:var(--paper);color:var(--accent-dark);box-shadow:0 1px 3px #50304812}.form{display:grid;gap:13px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:13px;font-weight:650}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--paper);color:var(--ink);font-weight:400;min-width:0}.field textarea{resize:vertical;min-height:70px}.field input::placeholder{color:#ac9ca8}.field.full{grid-column:1/-1}.checkbox{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--muted)}.checkbox input{accent-color:var(--accent);width:17px;height:17px;flex:none;margin-top:2px}.check-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.dataactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.source-list{padding-left:19px;color:var(--muted);font-size:12px;line-height:1.7}.status{padding:9px 12px;border-radius:10px;background:var(--rose);font-size:13px;color:var(--accent-dark);margin-bottom:12px}.status:empty{display:none}.toast{position:fixed;bottom:24px;right:24px;max-width:calc(100vw - 48px);padding:12px 18px;background:#38283a;color:#fff;border-radius:12px;box-shadow:0 4px 20px #0002;z-index:30;display:none;font-size:14px}.toast.show{display:block}.dialog{border:1px solid var(--line);border-radius:21px;padding:24px;width:min(480px,calc(100% - 26px));max-height:90dvh;overflow:auto;background:var(--paper);color:var(--ink);box-shadow:0 16px 80px #33223b32}.dialog::backdrop{background:#30223266;backdrop-filter:blur(3px)}.dialoghead{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.dialoghead button{font-size:20px}.mobile-brand{display:none}.mobile-nav{display:none}.footer{margin-top:20px;color:var(--muted);font-size:11px;text-align:center}.history{overflow:auto}.history table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}.history th,.history td{text-align:left;border-bottom:1px solid var(--line);padding:10px 9px}.history th{color:var(--muted);font-weight:600}.history td:last-child{text-align:right}.history tr:last-child td{border:0}.note-small{max-width:270px;overflow:hidden;text-overflow:ellipsis}.badge{font-size:11px;border-radius:7px;background:var(--bg);padding:4px 7px}.badge.complete{background:var(--sage);color:var(--green)}.bmi-scale{display:flex;height:8px;border-radius:8px;overflow:hidden;gap:3px;margin-top:16px}.bmi-scale span{flex:1;background:#dcd4ed}.bmi-scale span:nth-child(2){background:#b6d1bd}.bmi-scale span:nth-child(3){background:#e7d0aa}.bmi-scale span:nth-child(4){background:#e4b3c7}.bmi-scale .selected{outline:2px solid var(--ink);outline-offset:-2px}.smallgap{margin-top:12px}.danger-zone{margin-top:18px;border-top:1px solid var(--line);padding-top:13px}
+@media(max-width:1120px){:root{--sidebar:205px}.sidebar{padding:25px 13px}.main{padding:27px 24px 40px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{min-height:130px}.split{grid-template-columns:1fr 1fr}.heroenergy{gap:12px}.ring{width:110px}.card{padding:17px}}
+@media(max-width:800px){.sidebar{display:none}.main{margin:0;padding:18px 16px 95px}.mobile-brand{display:flex;align-items:center;gap:7px;font-size:18px;font-weight:800;color:var(--accent-dark);margin-bottom:16px}.mobile-brand .brandmark{width:29px;height:29px;border-radius:9px;font-size:16px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;justify-content:space-around;background:var(--paper);border-top:1px solid var(--line);padding:8px 5px calc(8px + env(safe-area-inset-bottom,0px));z-index:10;box-shadow:0 -8px 30px #4e2f4608}.mobile-nav button{display:grid;place-items:center;gap:3px;border:0;background:none;border-radius:10px;color:var(--muted);font-size:11px;font-weight:600;flex:1;padding:7px 3px}.mobile-nav button.active{color:var(--accent-dark);background:var(--rose)}.mobile-nav .navicon{font-size:22px}.topbar{margin-bottom:18px;align-items:flex-start;flex-wrap:wrap}.top-actions{justify-content:flex-start}.toast{bottom:90px;right:16px}.card{border-radius:17px}}
+@media(max-width:580px){.split{grid-template-columns:1fr}.metrics{gap:9px;margin-bottom:11px}.metric{padding:13px;min-height:118px}.metrichead{font-size:12px;gap:3px}.metricicon{width:27px;height:27px;border-radius:8px;font-size:14px}.metric .value{font-size:24px}.metric .hint{font-size:11px}.unit{font-size:11px}.grid{gap:11px}.split{margin-bottom:11px}.card{padding:15px}.topbar h1{font-size:29px}.topbar{gap:10px}.cardhead{gap:6px}.cardhead h2{font-size:18px}.ring{width:116px}.heroenergy{gap:15px}.hero{min-height:200px}.form-grid{gap:10px}.meal-items{margin-left:0}.bar-chart{gap:5px}.bar-value{font-size:9px}.weight-canvas{height:210px}.btn{padding:9px 12px}.history th,.history td{padding:9px 7px}.datebar input{width:132px}.top-actions .btn{font-size:13px}.meal-summary{gap:5px}.macro{padding:10px 6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><span class="brandmark">s</span><div><strong>Slimmy.</strong><small>Jurnal kesehatan</small></div></div>
+  <nav class="nav" aria-label="Navigasi utama">
+    <button data-page="dashboard" class="active"><span class="navicon">⌂</span>Ringkasan</button>
+    <button data-page="food"><span class="navicon">☷</span>Jurnal makanan</button>
+    <button data-page="weight"><span class="navicon">↗</span>Berat badan</button>
+    <button data-page="profile"><span class="navicon">⚙</span>Profil &amp; data</button>
+  </nav>
+  <div class="sidebarfoot"><strong><span class="dot"></span>Penyimpanan lokal</strong><small>Data pribadi tetap di perangkat ini.</small></div>
+</aside>
+<main class="main">
+<div class="mobile-brand"><span class="brandmark">s</span>Slimmy.</div>
+<header class="topbar"><div><div class="eyebrow" id="eyebrow">JURNAL HARIAN</div><h1 id="pageTitle">Ringkasan hari ini</h1><p class="sub" id="pageSub"></p></div>
+  <div class="top-actions" id="dateActions"><div class="datebar"><button id="prevDate" aria-label="Tanggal sebelumnya">‹</button><input id="selectedDate" type="date" aria-label="Pilih tanggal"><button id="nextDate" aria-label="Tanggal berikutnya">›</button></div><button class="btn tiny" id="goToday">Hari ini</button></div>
+</header>
+<div id="storageError" class="status" role="alert"></div>
+<section id="dashboard" class="page active">
+  <div class="grid metrics">
+    <article class="card metric"><div class="metrichead">Kalori tercatat<span class="metricicon">◉</span></div><div class="value num" id="metricCal">—</div><div class="hint" id="metricCalSub">Belum ada makanan dicatat</div></article>
+    <article class="card metric"><div class="metrichead">Estimasi TDEE<span class="metricicon">↗</span></div><div class="value num" id="metricTdee">—</div><div class="hint" id="metricTdeeSub">Isi profil untuk menghitung</div></article>
+    <article class="card metric"><div class="metrichead">Berat terakhir<span class="metricicon">≈</span></div><div class="value num" id="metricWeight">—</div><div class="hint" id="metricWeightSub">Catat berat badan</div></article>
+    <article class="card metric"><div class="metrichead">BMI<span class="metricicon">◇</span></div><div class="value num" id="metricBmi">—</div><div class="hint" id="metricBmiSub">Isi tinggi dan berat</div></article>
+  </div>
+  <div class="grid split">
+    <article class="card hero"><div class="cardhead"><div><h2>Keseimbangan energi</h2><p class="sub">Asupan dibanding estimasi kebutuhan</p></div><span id="dailyStatus" class="pill">Belum lengkap</span></div>
+      <div class="heroenergy"><div class="ring" id="energyRing" role="img" aria-label="Perbandingan asupan dengan kebutuhan"><div><strong id="ringPercent">—</strong><small>dari TDEE</small></div></div><div class="herotext"><small>Selisih energi</small><div class="value num" id="energyDifference">—</div><div class="hint" id="energyMessage">Tandai jurnal lengkap untuk melihat selisih.</div><div class="energyrows"><div><span>Asupan</span><strong id="heroIntake">—</strong></div><div><span>Estimasi kebutuhan</span><strong id="heroNeed">—</strong></div></div></div></div>
+    </article>
+    <article class="card"><div class="cardhead"><div><h2>Asupan 7 hari</h2><p class="sub" id="weekPeriod">Riwayat kalori</p></div></div><div class="legend"><span><i style="background:var(--accent)"></i>Asupan</span><span><i style="background:#d3a8be"></i>Belum lengkap</span><span><i style="background:#e3d7ef"></i>TDEE</span></div><div class="bar-chart" id="weeklyChart" aria-label="Grafik kalori tujuh hari"></div></article>
+  </div>
+  <div class="grid split">
+    <article class="card"><div class="cardhead"><div><h2>Ringkasan mingguan</h2><p class="sub">7 hari hingga tanggal terpilih</p></div></div><div class="statlines"><div class="statline"><div><small>Jurnal lengkap</small><div class="hint">Hari dengan catatan final</div></div><strong id="completeDays">0 / 7</strong></div><div class="statline"><div><small>Rata-rata asupan</small><div class="hint">Hanya jurnal lengkap</div></div><strong id="weekAvg">—</strong></div><div class="statline"><div><small>Selisih energi tercatat</small><div class="hint">Hari lengkap dengan TDEE yang tersimpan</div></div><strong id="weekBalance">—</strong></div><div class="statline"><div><small>Perkiraan perubahan berat</small><div class="hint">Ekuivalen energi historis, bukan target</div></div><strong id="weekEstimate">—</strong></div></div><p class="info smallgap" id="estimateNote">Lengkapi tujuh hari catatan untuk menampilkan estimasi yang memenuhi syarat.</p></article>
+    <article class="card"><div class="cardhead"><div><h2>Tren berat badan</h2><p class="sub">30 hari terakhir</p></div><button class="btn tiny" data-go="weight">Lihat semua</button></div><div class="legend"><span><i style="background:var(--accent)"></i>Berat</span><span><i style="background:var(--lav)"></i>Rerata 7 hari</span></div><div class="chart-wrap"><canvas id="miniWeight" class="weight-canvas compact" role="img" aria-label="Grafik tren berat badan 30 hari"></canvas><div id="miniEmpty" class="chart-empty" hidden>Belum ada data berat badan.</div></div><div class="info" id="trendMessage">Catat berat secara konsisten untuk melihat tren.</div></article>
+  </div>
+  <div class="grid split"><article class="card"><div class="cardhead"><div><h2>Makanan tercatat</h2><p class="sub" id="mealCount">0 catatan</p></div><button class="btn primary tiny" data-add-food="Sarapan">+ Makanan</button></div><div id="recentFood"></div></article>
+  <article class="card"><div class="cardhead"><div><h2>Air minum</h2><p class="sub">Jurnal hidrasi harian</p></div><span class="metricicon" style="background:#e8edf9;color:#6579af">≈</span></div><div class="value num" id="waterNumber">0 <span class="unit">ml</span></div><div class="waterbar" id="waterBar"></div><div class="watercontrol"><button class="btn" id="waterMinus" aria-label="Kurangi 250 mililiter">−</button><small>250 ml per tap</small><button class="btn soft" id="waterPlus" aria-label="Tambah 250 mililiter">+</button></div><p class="hint smallgap">Pencatatan saja; kebutuhan cairan tiap orang berbeda.</p></article></div>
 </section>
-<section>
-<div class="row" id="range"><button data-r="30" aria-pressed="true">30 hari</button><button data-r="90">90 hari</button><button data-r="0">Semua</button></div>
-<div id="chart"></div>
-<p>Garis utuh: timbangan harian. Garis putus-putus: rata-rata 7 hari. Garis titik: target.</p>
-<div class="row"><label>Target (kg)<input id="t" inputmode="decimal"></label><button id="saveT" disabled style="align-self:end">Simpan target</button></div>
+<section id="food" class="page">
+ <div class="grid split"><article class="card"><div class="cardhead"><div><h2>Jurnal makanan</h2><p class="sub" id="foodDate">Tanggal terpilih</p></div><button class="btn primary" data-add-food="Sarapan">+ Tambah</button></div><div id="mealGroups"></div><div class="check-row smallgap"><label class="checkbox"><input id="dayComplete" type="checkbox"><span>Semua makanan pada tanggal ini sudah dicatat</span></label><span class="badge" id="foodStatus">Belum lengkap</span></div><p class="hint smallgap">Selisih energi hanya ditampilkan setelah seluruh makanan dan minuman berkalori dicatat. Mengubah catatan akan membuka kembali status jurnal.</p></article>
+ <div class="grid"><article class="card"><div class="cardhead"><div><h2>Total asupan</h2><p class="sub">Dari makanan yang tercatat</p></div></div><div id="foodTotal" class="value num">—</div><div class="meal-summary"><div class="macro"><small>Protein</small><strong id="proteinTotal">—</strong></div><div class="macro"><small>Karbohidrat</small><strong id="carbTotal">—</strong></div><div class="macro"><small>Lemak</small><strong id="fatTotal">—</strong></div></div><p class="hint smallgap" id="macroNote">Makro bersifat opsional.</p></article><article class="card"><h2>Aktivitas &amp; catatan</h2><p class="sub smallgap">Catat olahraga, tidur, atau kondisi tubuh tanpa menghitung kalori dua kali.</p><form id="journalForm" class="form smallgap"><label class="field">Aktivitas / olahraga<input id="activityNote" maxlength="140" placeholder="Contoh: lari 30 menit"></label><label class="field">Catatan harian<textarea id="dailyNote" maxlength="500" placeholder="Energi, siklus, tidur, atau hal lain"></textarea></label><button class="btn">Simpan catatan</button></form></article></div></div>
+ <article class="card"><div class="cardhead"><div><h2>Riwayat jurnal</h2><p class="sub">Pilih tanggal untuk membuka catatan</p></div></div><div class="history" id="foodHistory"></div></article>
 </section>
-<section><strong>Riwayat</strong><ul id="list"></ul></section>
+<section id="weight" class="page">
+ <div class="grid split"><article class="card"><div class="cardhead"><div><h2>Catat berat badan</h2><p class="sub">Tanggal terpilih</p></div></div><form id="weightForm" class="form"><label class="field">Berat badan (kg)<input id="weightInput" required inputmode="decimal" placeholder="Contoh: 55,5"></label><label class="field">Catatan (opsional)<input id="weightNote" maxlength="180" placeholder="Contoh: pagi, setelah bangun"></label><button class="btn primary">Simpan berat</button></form></article><article class="card"><div class="cardhead"><div><h2>Ringkasan berat</h2><p class="sub">Berdasarkan catatan hingga tanggal terpilih</p></div></div><div class="statlines"><div class="statline"><small>Berat terakhir</small><strong id="lastWeight">—</strong></div><div class="statline"><small>Rerata 7 hari terakhir</small><strong id="avgWeight">—</strong></div><div class="statline"><small>Perubahan sejak awal</small><strong id="weightChange">—</strong></div><div class="statline"><small>Perubahan rerata dibanding 7 hari sebelumnya</small><strong id="observedTrend">—</strong></div></div></article></div>
+ <article class="card"><div class="cardhead"><div><h2>Grafik berat badan</h2><p class="sub">Fluktuasi sehari-hari adalah hal yang wajar</p></div><div class="seg" id="weightRange"><button data-range="30" class="active">30 hari</button><button data-range="90">90 hari</button><button data-range="0">Semua</button></div></div><div class="legend"><span><i style="background:var(--accent)"></i>Berat tercatat</span><span><i style="background:var(--lav)"></i>Rerata bergerak 7 hari</span></div><canvas id="weightChart" class="weight-canvas" role="img" aria-label="Grafik berat dan rata-rata tujuh hari"></canvas><div id="weightEmpty" class="chart-empty" hidden>Grafik akan tampil setelah ada catatan.</div></article>
+ <article class="card smallgap"><div class="cardhead"><h2>Riwayat berat badan</h2><span class="badge" id="weightCount">0 catatan</span></div><div class="history" id="weightHistory"></div></article>
+</section>
+<section id="profile" class="page">
+ <div class="grid split">
+ <article class="card"><div class="cardhead"><div><h2>Profil tubuh</h2><p class="sub">Untuk estimasi kebutuhan energi orang dewasa</p></div></div>
+ <form id="profileForm" class="form"><div class="form-grid">
+ <label class="field full">Nama panggilan (opsional)<input id="profileName" maxlength="40" placeholder="Nama kamu"></label>
+ <label class="field">Usia (tahun)<input type="number" min="20" max="100" required id="profileAge" placeholder="20"></label>
+ <label class="field">Jenis kelamin untuk rumus<select id="profileSex" required><option value="">Pilih</option><option value="female">Perempuan</option><option value="male">Laki-laki</option></select></label>
+ <label class="field">Tinggi (cm)<input id="profileHeight" required inputmode="decimal" placeholder="160"></label>
+ <label class="field">Berat referensi (kg)<input id="profileWeight" required inputmode="decimal" placeholder="55,5"></label>
+ <label class="field full">Tingkat aktivitas<select id="profileActivity" required><option value="1.2">Sedenter — sebagian besar duduk</option><option value="1.4">Ringan — cukup banyak bergerak</option><option value="1.6">Sedang — rutin aktif / olahraga</option><option value="1.8">Aktif — aktivitas fisik tinggi</option><option value="2.0">Sangat aktif — aktivitas fisik intens</option></select></label>
+ </div><label class="checkbox"><input type="checkbox" id="useLatest" checked><span>Gunakan berat terbaru dari riwayat untuk estimasi saat ini</span></label>
+ <label class="checkbox"><input type="checkbox" id="specialCondition"><span>Sedang hamil/menyusui atau punya kondisi yang memerlukan pengaturan nutrisi khusus (nonaktifkan estimasi energi).</span></label>
+ <button class="btn primary">Simpan profil &amp; hitung</button><p class="hint">Faktor aktivitas sudah mencakup aktivitas sehari-hari dan olahraga; kalori olahraga tidak dikurangkan lagi.</p></form></article>
+ <article class="card"><div class="cardhead"><div><h2>Hasil perhitungan</h2><p class="sub">Dari profil tersimpan &amp; berat terbaru</p></div></div>
+ <div class="statlines"><div class="statline"><div><small>BMI</small><div class="hint" id="profileBmiLabel">Indeks massa tubuh</div></div><strong id="profileBmi">—</strong></div><div class="statline"><div><small>BMR / REE</small><div class="hint">Energi saat istirahat (perkiraan)</div></div><strong id="profileBmr">—</strong></div><div class="statline"><div><small>TDEE</small><div class="hint">Energi total harian (perkiraan)</div></div><strong id="profileTdee">—</strong></div><div class="statline"><small>Berat yang dipakai</small><strong id="profileUsedWeight">—</strong></div></div>
+ <div class="bmi-scale" id="bmiScale"><span></span><span></span><span></span><span></span></div><p class="hint smallgap">BMI adalah alat skrining, bukan diagnosis atau ukuran langsung lemak tubuh.</p><div class="info smallgap">Angka estimasi bukan batas makan, target kalori, atau saran penurunan berat badan. Gunakan sebagai referensi umum dan konsultasikan kebutuhan pribadi dengan tenaga kesehatan.</div>
+ <details class="smallgap"><summary class="sub">Metode &amp; sumber perhitungan</summary><ul class="source-list"><li><a href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html" target="_blank" rel="noopener">CDC: kategori BMI dewasa 20+</a>.</li><li><a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener">Mifflin–St Jeor: estimasi energi saat istirahat</a>; TDEE = estimasi energi istirahat × faktor aktivitas pilihan.</li><li><a href="https://www.andeal.org/template.cfm?key=4341&amp;template=guide_summary" target="_blank" rel="noopener">Academy of Nutrition and Dietetics: estimasi energi &amp; faktor aktivitas</a>.</li><li><a href="https://pubmed.ncbi.nlm.nih.gov/17848938/" target="_blank" rel="noopener">Hall: keterbatasan ekuivalen energi per kg</a>. Perubahan berat nyata tidak linear; cairan, komposisi tubuh dan adaptasi tubuh berpengaruh.</li></ul></details></article>
+ </div>
+ <article class="card"><div class="cardhead"><div><h2>Backup &amp; privasi</h2><p class="sub">Tanpa database, tanpa akun, dan tanpa sinkronisasi internet.</p></div></div><div class="info" id="dataInfo">Data disimpan menggunakan localStorage di browser ini. Menghapus data situs, berganti perangkat atau membuka mode privat dapat menghilangkan akses ke data. Buat backup secara berkala.</div><div class="dataactions"><button id="exportJson" class="btn primary">Unduh backup JSON</button><button id="importJson" class="btn">Pulihkan backup</button><button id="exportCsv" class="btn">Unduh ringkasan CSV</button><input id="importFile" type="file" accept=".json,application/json" hidden></div><div class="danger-zone"><button id="clearAll" class="btn danger">Hapus semua data</button><p class="hint smallgap">Pulihkan backup menggantikan data saat ini setelah konfirmasi. Cadangkan dulu jika ada catatan penting.</p></div></article>
+</section>
+<div class="footer">Slimmy · Catatan personal, bukan diagnosis atau pengganti nasihat medis.</div>
 </main>
+<nav class="mobile-nav" aria-label="Navigasi seluler"><button data-page="dashboard" class="active"><span class="navicon">⌂</span>Ringkasan</button><button data-page="food"><span class="navicon">☷</span>Makanan</button><button data-page="weight"><span class="navicon">↗</span>Berat</button><button data-page="profile"><span class="navicon">⚙</span>Profil</button></nav>
+</div>
+<dialog id="foodDialog" class="dialog"><div class="dialoghead"><h2 id="foodDialogTitle">Tambah makanan</h2><button type="button" class="btn ghost" id="closeFood" aria-label="Tutup">×</button></div><form id="foodForm" class="form"><div class="form-grid">
+<label class="field full">Waktu makan<select id="mealType"><option>Sarapan</option><option>Makan siang</option><option>Makan malam</option><option>Camilan</option></select></label>
+<label class="field full">Nama makanan / minuman<input id="foodName" maxlength="100" required placeholder="Contoh: Nasi ayam"></label>
+<label class="field">Porsi (opsional)<input id="foodPortion" maxlength="60" placeholder="1 piring"></label>
+<label class="field">Kalori total porsi (kkal)<input id="foodCalories" type="number" min="0" max="20000" step="any" required placeholder="450"></label>
+<label class="field">Protein (g), opsional<input id="foodProtein" type="number" min="0" max="2000" step="any" placeholder="—"></label>
+<label class="field">Karbohidrat (g), opsional<input id="foodCarbs" type="number" min="0" max="2000" step="any" placeholder="—"></label>
+<label class="field">Lemak (g), opsional<input id="foodFat" type="number" min="0" max="2000" step="any" placeholder="—"></label>
+</div><p class="hint">Masukkan kalori dan makro sesuai porsi yang dimakan (misalnya dari label atau sumber nutrisi tepercaya).</p><button type="submit" class="btn primary" id="foodSubmit">Simpan makanan</button></form></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const $=i=>document.getElementById(i),KEY="bb-v1";
-let data={},range=30,db=null,base="";
-const today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
-$("d").value=today;
-const f=v=>v.toFixed(1).replace(".",",");
-const day=s=>Date.parse(s)/864e5;
-const short=s=>new Date(s+"T00:00").toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"2-digit"});
-function el(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+'use strict';
+const $=id=>document.getElementById(id);
+const KEY='slimmy-v2',LEGACY='bb-v1',MEALS=['Sarapan','Makan siang','Makan malam','Camilan'],ICONS=['☕','☀','☾','◇'],COLORS=['rose','sand','lilac','sage'];
+const localDate=(d=new Date())=>new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const today=()=>localDate();const shift=(date,n)=>{let d=new Date(date+'T12:00:00');d.setDate(d.getDate()+n);return localDate(d)};
+const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d))&&new Date(d+'T12:00:00').getFullYear()>=1900&&localDate(new Date(d+'T12:00:00'))===d&&d<=today();
+const fmt=(n,d=0)=>Number(n).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+const signed=(n,d=0)=>Math.abs(n)<.5*Math.pow(10,-d)?fmt(0,d):(n>0?'+':'−')+fmt(Math.abs(n),d);
+const fullDate=d=>new Date(d+'T12:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const shortDate=d=>new Date(d+'T12:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short'});
+const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const finite=(v,min,max)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;
+const numberInput=(id)=>{const v=$(id).value.trim().replace(',','.');return /^\d+(\.\d+)?$/.test(v)?Number(v):NaN};
+const fmtUnit=(v,unit,d=0)=>v==null?'—':fmt(v,d)+' <span class="unit">'+unit+'</span>';
+const idGen=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+const fresh=()=>({schema:2,profile:null,days:{},weights:{},legacyTarget:null});
+const dayBlank=()=>({foods:[],water:0,activity:'',note:'',complete:false,energy:null});
+let state=fresh(),date=today(),page='dashboard',weightRange=30,editFoodId=null,dialogDate=date,toastTimer,migrated=0;
+function sanitize(raw){
+ if(!raw||raw.schema!==2||!raw.days||typeof raw.days!=='object'||!raw.weights||typeof raw.weights!=='object')throw Error('Format backup tidak sesuai.');
+ const out=fresh(),p=raw.profile;
+ if(p&&finite(p.age,20,100)&&Number.isInteger(p.age)&&['female','male'].includes(p.sex)&&finite(p.height,100,250)&&finite(p.weight,25,300)&&[1.2,1.4,1.6,1.8,2].includes(p.activity))out.profile={name:String(p.name||'').slice(0,40),age:p.age,sex:p.sex,height:p.height,weight:p.weight,activity:p.activity,useLatest:p.useLatest!==false,special:!!p.special};
+ for(const [d,v] of Object.entries(raw.weights)){if(validDate(d)&&v&&finite(v.kg,25,300))out.weights[d]={kg:v.kg,note:String(v.note||'').slice(0,180)}}
+ for(const [d,v] of Object.entries(raw.days)){if(!validDate(d)||!v||!Array.isArray(v.foods))continue;
+  const e=dayBlank();e.water=finite(v.water,0,20000)?v.water:0;e.activity=String(v.activity||'').slice(0,140);e.note=String(v.note||'').slice(0,500);
+  const ids=new Set();e.foods=v.foods.filter(f=>f&&MEALS.includes(f.meal)&&typeof f.name==='string'&&f.name.trim()&&finite(f.cal,0,20000)).slice(0,1000).map(f=>{let id=String(f.id||idGen());if(ids.has(id))id=idGen();ids.add(id);return{id,meal:f.meal,name:f.name.slice(0,100),portion:String(f.portion||'').slice(0,60),cal:f.cal,protein:finite(f.protein,0,2000)?f.protein:null,carbs:finite(f.carbs,0,2000)?f.carbs:null,fat:finite(f.fat,0,2000)?f.fat:null}});
+  e.complete=!!v.complete&&e.foods.length>0;const en=v.energy;
+  if(e.complete&&en&&finite(en.tdee,500,12000)&&finite(en.bmr,400,6000)&&finite(en.bmi,5,100)&&en.tdee>=en.bmr)e.energy={tdee:en.tdee,bmr:en.bmr,bmi:en.bmi};
+  out.days[d]=e;
+ }
+ if(finite(raw.legacyTarget,25,300))out.legacyTarget=raw.legacyTarget;
+ return out;
+}
+function load(){
+ try{const saved=localStorage.getItem(KEY);if(saved){state=sanitize(JSON.parse(saved));return}
+ const old=JSON.parse(localStorage.getItem(LEGACY)||'{}')||{};
+ for(const [d,v] of Object.entries(old)){if(validDate(d)&&v&&finite(Number(v.kg),25,300)){state.weights[d]={kg:Number(v.kg),note:String(v.note||'').slice(0,180)};migrated++}}
+ if(old.target&&finite(Number(old.target.kg),25,300))state.legacyTarget=Number(old.target.kg);
+ persist(false);
+ }catch(err){$('storageError').textContent='Penyimpanan tidak dapat dibaca. Data baru hanya tersedia sementara; jangan hapus data browser.';}
+}
+function persist(show=true){try{localStorage.setItem(KEY,JSON.stringify(state));$('storageError').textContent='';return true}catch(e){$('storageError').textContent='Penyimpanan browser gagal atau penuh. Unduh backup agar perubahan tidak hilang.';if(show)toast('Gagal menyimpan ke browser. Buat backup.');return false}}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3000)}
+function save(msg){const ok=persist();render();if(ok&&msg)toast(msg)}
+const getDay=(d=date)=>state.days[d]||dayBlank();
+const ensureDay=(d=date)=>state.days[d]||(state.days[d]=dayBlank());
+const sum=(foods,key='cal')=>foods.reduce((s,f)=>s+(f[key]??0),0);
+const listWeights=(end=date)=>Object.entries(state.weights).filter(([d])=>d<=end).sort(([a],[b])=>a.localeCompare(b)).map(([d,v])=>({date:d,...v}));
+const avg=arr=>arr.length?arr.reduce((s,v)=>s+v,0)/arr.length:null;
+function calculate(end=date){
+ const p=state.profile;if(!p)return null;
+ const weights=listWeights(end),kg=p.useLatest&&weights.length?weights.at(-1).kg:p.weight;
+ const bmi=kg/((p.height/100)**2),bmr=10*kg+6.25*p.height-5*p.age+(p.sex==='male'?5:-161);
+ return{kg,bmi,bmr:p.special?null:bmr,tdee:p.special?null:bmr*p.activity};
+}
+function bmiCategory(n){return n<18.5?['Berat badan kurang',0]:n<25?['Rentang sehat',1]:n<30?['Berat badan berlebih',2]:['Obesitas',3]}
+function energyFor(d){const e=getDay(d);return e.complete?e.energy:calculate(d)}
+function balanceFor(d){const e=getDay(d);return e.complete&&e.energy&&!(state.profile?.special)&&e.energy.bmi>=18.5?sum(e.foods)-e.energy.tdee:null}
+function resetComplete(e){e.complete=false;e.energy=null}
+function dates7(end=date){return Array.from({length:7},(_,i)=>shift(end,i-6))}
+function setText(id,v){$(id).textContent=v}
+function setDate(d){if(!validDate(d))return;date=d;$('selectedDate').value=d;render()}
+function navigate(p){if(!['dashboard','food','weight','profile'].includes(p))return;page=p;document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id===p));document.querySelectorAll('[data-page]').forEach(el=>{const active=el.dataset.page===p;el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});if(p==='profile')fillProfile();render();window.scrollTo({top:0,behavior:'auto'})}
 function render(){
-  const all=Object.keys(data).filter(k=>k!=="target").sort().map(k=>({date:k,kg:+data[k].kg,note:data[k].note||""}));
-  const target=data.target?+data.target.kg:null;
-  if(document.activeElement!==$("t"))$("t").value=target?f(target):"";
-  const last=all[all.length-1];
-  $("now").textContent=last?f(last.kg)+" kg":"–";
-  if(last){
-    const diff=last.kg-all[0].kg;
-    $("sum").textContent=(diff>0?"Naik ":"Turun ")+f(Math.abs(diff))+" kg sejak "+short(all[0].date)+(target?(last.kg>target?". Sisa "+f(last.kg-target)+" kg ke target.":". Target tercapai."):".");
-  }else $("sum").textContent="Belum ada catatan. Isi beratmu hari ini.";
-  all.forEach(p=>{const near=all.filter(q=>day(q.date)<=day(p.date)&&day(q.date)>day(p.date)-7);p.avg=near.reduce((s,q)=>s+q.kg,0)/near.length});
-  chart(range?all.filter(p=>day(p.date)>day(today)-range):all,target);
-  const ul=$("list");ul.textContent="";
-  all.slice().reverse().forEach(p=>{
-    const li=el("li",""),info=el("span",short(p.date)+": "+f(p.kg)+" kg");
-    if(p.note)info.append(el("small",p.note));
-    const b=el("button","Hapus");
-    b.onclick=()=>{if(b.textContent==="Hapus"){b.textContent="Yakin hapus?";return}write(p.date,null)};
-    li.append(info,b);ul.append(li)});
+ const p=state.profile,d=getDay(),energy=calculate(),history=listWeights(),last=history.at(-1),total=sum(d.foods),dayEnergy=energyFor(date),need=state.profile?.special?null:dayEnergy?.tdee;
+ const titles={dashboard:date===today()?'Ringkasan hari ini':'Ringkasan harian',food:'Jurnal makanan',weight:'Berat badan',profile:'Profil & data'};
+ setText('pageTitle',titles[page]);setText('eyebrow',({dashboard:'JURNAL HARIAN',food:'NUTRISI',weight:'TREN & RIWAYAT',profile:'PENGATURAN'})[page]);
+ setText('pageSub',page==='profile'?'Atur profil dan kelola penyimpanan lokal.':(p?.name&&page==='dashboard'?'Halo, '+p.name+'! · ':'')+fullDate(date));
+ $('dateActions').hidden=page==='profile';$('dateActions').style.display=page==='profile'?'none':'flex';
+ $('selectedDate').value=date;$('selectedDate').max=today();$('nextDate').disabled=date>=today();
+ $('metricCal').innerHTML=fmtUnit(d.foods.length?total:null,'kkal');setText('metricCalSub',d.foods.length?d.foods.length+' makanan/minuman tercatat':'Belum ada makanan dicatat');
+ $('metricTdee').innerHTML=fmtUnit(need!=null?Math.round(need):null,'kkal');setText('metricTdeeSub',need==null?'Isi profil untuk estimasi':d.complete?'Estimasi saat jurnal difinalkan':'Perkiraan kebutuhan harian');
+ $('metricWeight').innerHTML=fmtUnit(last?.kg??energy?.kg??null,'kg',1);setText('metricWeightSub',last?'Dicatat '+shortDate(last.date):energy?'Berat referensi profil':'Belum ada catatan berat');
+ $('metricBmi').innerHTML=energy?fmt(energy.bmi,1):'—';setText('metricBmiSub',energy?bmiCategory(energy.bmi)[0]+' · alat skrining':'Isi tinggi dan berat');
+ const ratio=d.foods.length&&need?100*total/need:null;
+ $('energyRing').style.setProperty('--pct',(ratio==null?0:Math.min(ratio,100))+'%');setText('ringPercent',ratio==null?'—':fmt(ratio)+'%');$('energyRing').setAttribute('aria-label',ratio==null?'Perbandingan energi belum tersedia':fmt(ratio)+' persen dari estimasi kebutuhan');
+ setText('dailyStatus',d.complete?'Jurnal lengkap':'Belum lengkap');
+ setText('heroIntake',d.foods.length?fmt(total)+' kkal':'—');setText('heroNeed',need!=null?fmt(need)+' kkal':'—');
+ const balance=balanceFor(date);
+ $('energyDifference').innerHTML=balance==null?'—':signed(balance)+' <span class="unit">kkal</span>';
+ setText('energyMessage',balance==null?(d.complete?(!d.energy?'Lengkapi profil, lalu buka dan tandai kembali jurnal ini.':'Estimasi selisih tidak tersedia untuk profil atau catatan ini.'):'Tandai jurnal lengkap untuk melihat selisih.'):total<d.energy.bmr||balance < -Math.min(500,d.energy.tdee*.2)?'Periksa kelengkapan catatan dan kecukupan makan. Estimasi bukan target.':balance<0?'Asupan tercatat di bawah estimasi kebutuhan.':balance>0?'Asupan tercatat di atas estimasi kebutuhan.':'Asupan tercatat mendekati estimasi kebutuhan.');
+ renderWeek();renderFood();renderWeight();renderProfile();
+ setText('mealCount',d.foods.length+' catatan');$('recentFood').innerHTML=d.foods.length?d.foods.slice(-4).reverse().map(f=>foodRow(f,false)).join(''):'<div class="empty"><div class="emptyicon">☷</div>Belum ada makanan dicatat.<br><button class="btn tiny soft smallgap" data-add-food="Sarapan">Tambah catatan pertama</button></div>';
+ $('waterNumber').innerHTML=fmtUnit(d.water,'ml');$('waterBar').innerHTML=Array.from({length:8},(_,i)=>'<span class="'+(d.water>=250*(i+1)?'filled':'')+'"></span>').join('');$('waterBar').setAttribute('aria-label',fmt(d.water)+' mililiter tercatat');$('waterMinus').disabled=d.water<=0;$('waterPlus').disabled=d.water>=20000;
+ if(page==='dashboard')requestAnimationFrame(()=>drawWeight('miniWeight','miniEmpty',30));
+ if(page==='weight')requestAnimationFrame(()=>drawWeight('weightChart','weightEmpty',weightRange));
 }
-function chart(pts,target){
-  if(!pts.length){$("chart").innerHTML="<p>Grafik muncul setelah ada catatan.</p>";return}
-  const v=pts.flatMap(p=>[p.kg,p.avg]).concat(target?[target]:[]);
-  const lo=Math.floor(Math.min(...v)-.5),hi=Math.ceil(Math.max(...v)+.5);
-  const a=day(pts[0].date),span=day(pts[pts.length-1].date)-a;
-  const x=p=>span?34+(day(p.date)-a)/span*276:172,y=k=>10+(hi-k)/(hi-lo)*170;
-  let s='<svg viewBox="0 0 320 205" role="img" aria-label="Grafik berat badan">';
-  for(let i=0;i<5;i++){const k=lo+(hi-lo)*i/4;s+=`<line x1="34" x2="310" y1="${y(k)}" y2="${y(k)}" stroke="var(--line)"/><text x="0" y="${y(k)+4}">${f(k)}</text>`}
-  if(target)s+=`<line x1="34" x2="310" y1="${y(target)}" y2="${y(target)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="2 4"/>`;
-  const line=k=>pts.map(p=>x(p)+","+y(p[k])).join(" ");
-  s+=`<polyline fill="none" stroke="var(--acc)" stroke-width="2.5" points="${line("kg")}"/><polyline fill="none" stroke="var(--avg)" stroke-width="2" stroke-dasharray="6 4" points="${line("avg")}"/>`;
-  pts.forEach(p=>s+=`<circle cx="${x(p)}" cy="${y(p.kg)}" r="3.5" fill="var(--acc)"><title>${p.date}: ${f(p.kg)} kg</title></circle>`);
-  s+=`<text x="34" y="200">${short(pts[0].date)}</text><text x="310" y="200" text-anchor="end">${short(pts[pts.length-1].date)}</text></svg>`;
-  $("chart").innerHTML=s;
+function renderWeek(){
+ const dates=dates7(),entries=dates.map(d=>({d,e:getDay(d),en:state.profile?.special?null:energyFor(d)})),complete=entries.filter(x=>x.e.complete),eligible=complete.filter(x=>balanceFor(x.d)!=null),intakes=complete.map(x=>sum(x.e.foods)),balances=eligible.map(x=>balanceFor(x.d));
+ setText('weekPeriod',shortDate(dates[0])+' – '+shortDate(dates.at(-1)));
+ const max=Math.max(1,...entries.flatMap(x=>[sum(x.e.foods),x.en?.tdee||0]));
+ $('weeklyChart').innerHTML=entries.map(({d,e,en})=>{const t=sum(e.foods),n=en?.tdee||0;return '<div class="bar-col '+(d===date?'today':'')+'" title="'+escapeHtml(fullDate(d)+': '+(e.foods.length?fmt(t)+' kkal tercatat':'belum ada catatan')+(n?' · TDEE '+fmt(n)+' kkal':''))+'"><div class="bar-value">'+(e.foods.length?fmt(t):'—')+'</div><div class="bar-space"><div class="bar-pair"><div class="bar '+(e.complete?'':'partial')+'" style="height:'+(t/max*100)+'%"></div><div class="bar need" style="height:'+(n/max*100)+'%"></div></div></div><span class="bar-label">'+new Date(d+'T12:00:00').toLocaleDateString('id-ID',{weekday:'short'}).slice(0,3)+'</span></div>'}).join('');
+ setText('completeDays',complete.length+' / 7');setText('weekAvg',intakes.length?fmt(avg(intakes))+' kkal':'—');setText('weekBalance',balances.length?signed(balances.reduce((a,b)=>a+b,0))+' kkal · '+balances.length+'h':'—');
+ const totalBalance=balances.reduce((a,b)=>a+b,0);
+ // Historical, approximate energy equivalent only; withhold when data or suitability is uncertain.
+ const appropriate=eligible.length===7&&eligible.every(({e})=>e.energy.bmi>=25&&sum(e.foods)>=e.energy.bmr&&Math.abs(sum(e.foods)-e.energy.tdee)<=Math.min(500,e.energy.tdee*.2));
+ if(appropriate){setText('weekEstimate',signed(totalBalance/7700,2)+' kg');setText('estimateNote','Ekuivalen energi kasar dari tujuh hari yang sudah tercatat, bukan prediksi pasti atau target. Berat nyata dapat berbeda karena cairan, komposisi tubuh, dan perubahan kebutuhan energi.')}
+ else{setText('weekEstimate','—');setText('estimateNote',complete.length<7?'Lengkapi 7 hari jurnal beserta estimasi TDEE masing-masing hari. Estimasi bukan target berat.':'Perkiraan dari kalori tidak ditampilkan bila data atau kondisi tidak sesuai. Lihat perubahan berat terukur pada grafik.')}
 }
-async function write(key,val){
-  try{
-    if(db){const ref=db.doc(base+"/"+key);await(val?ref.set(val):ref.delete())}
-    else{val?data[key]=val:delete data[key];localStorage.setItem(KEY,JSON.stringify(data));render()}
-    $("msg").textContent=val?"Tersimpan.":"Terhapus.";
-  }catch(e){$("msg").textContent="Gagal menyimpan. Coba lagi sebentar."}
+function foodRow(f,actions=true){
+ const i=MEALS.indexOf(f.meal),macros=[f.protein!=null?'P '+fmt(f.protein,1)+'g':null,f.carbs!=null?'K '+fmt(f.carbs,1)+'g':null,f.fat!=null?'L '+fmt(f.fat,1)+'g':null].filter(Boolean).join(' · ');
+ return '<div class="list-row">'+(!actions?'<div class="item-icon '+COLORS[i]+'">'+ICONS[i]+'</div>':'')+'<div class="grow"><strong>'+escapeHtml(f.name)+'</strong><small>'+escapeHtml([!actions?f.meal:'',f.portion,macros].filter(Boolean).join(' · ')||'Kalori tercatat')+'</small></div><strong class="num">'+fmt(f.cal)+' <small>kkal</small></strong>'+(actions?'<div class="row-actions"><button class="btn tiny" data-edit-food="'+escapeHtml(f.id)+'" aria-label="Edit '+escapeHtml(f.name)+'">Edit</button><button class="btn tiny danger" data-delete-food="'+escapeHtml(f.id)+'" aria-label="Hapus '+escapeHtml(f.name)+'">×</button></div>':'')+'</div>'
 }
-const num=i=>{const n=parseFloat($(i).value.replace(",","."));return n>=25&&n<=250?n:null};
-$("save").onclick=()=>{const kg=num("w"),d=$("d").value;if(!kg||!d){$("msg").textContent="Isi tanggal dan berat yang benar, contoh 55,5.";return}write(d,{kg,note:$("n").value.trim()});$("w").value=$("n").value=""};
-$("saveT").onclick=()=>{const kg=num("t");if(kg)write("target",{kg});else $("msg").textContent="Target belum benar."};
-$("range").onclick=e=>{if(!e.target.dataset.r)return;range=+e.target.dataset.r;[...$("range").children].forEach(b=>b.setAttribute("aria-pressed",b===e.target));render()};
-const ready=()=>{$("save").disabled=$("saveT").disabled=false};
-(async()=>{
-  try{
-    const c=window.claude;
-    const [store,user]=c?await Promise.all([c.use("db"),c.use("user")]):[];
-    if(store&&user){
-      base="data/users/"+await user.id();db=store;
-      db.collection(base).onSnapshot(s=>{data={};s.docs.forEach(d=>data[d.id]=d.data());render();ready()},()=>{$("sum").textContent="Catatan gagal dimuat. Buka ulang halamannya."});
-      return;
-    }
-  }catch(e){}
-  try{data=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-  render();ready();$("msg").textContent="Catatan hanya tersimpan di browser ini.";
-})();
-</script></body></html>
+function renderFood(){
+ const d=getDay(),total=sum(d.foods);
+ setText('foodDate',fullDate(date));$('mealGroups').innerHTML=MEALS.map((m,i)=>{const items=d.foods.filter(f=>f.meal===m);return '<div class="mealgroup"><div class="mealhead"><div class="item-icon '+COLORS[i]+'">'+ICONS[i]+'</div><div class="grow"><h3>'+m+'</h3><small>'+items.length+' catatan · '+fmt(sum(items))+' kkal</small></div><button class="btn tiny soft" data-add-food="'+m+'">+ Tambah</button></div><div class="meal-items">'+items.map(f=>foodRow(f)).join('')+'</div></div>'}).join('');
+ $('dayComplete').checked=d.complete;$('dayComplete').disabled=!d.foods.length;setText('foodStatus',d.complete?'Lengkap':'Belum lengkap');$('foodStatus').classList.toggle('complete',d.complete);
+ $('foodTotal').innerHTML=fmtUnit(d.foods.length?total:null,'kkal');
+ for(const [k,id] of [['protein','proteinTotal'],['carbs','carbTotal'],['fat','fatTotal']])setText(id,d.foods.some(f=>f[k]!=null)?fmt(sum(d.foods,k),1)+' g':'—');
+ const macroFilled=d.foods.filter(f=>f.protein!=null&&f.carbs!=null&&f.fat!=null).length;setText('macroNote',d.foods.length?'Data makro lengkap di '+macroFilled+' dari '+d.foods.length+' catatan; total hanya dari nilai yang diisi.':'Makro bersifat opsional.');
+ if(document.activeElement!==$('activityNote'))$('activityNote').value=d.activity;
+ if(document.activeElement!==$('dailyNote'))$('dailyNote').value=d.note;
+ const rows=Object.entries(state.days).filter(([d,e])=>e.foods.length).sort(([a],[b])=>b.localeCompare(a));
+ $('foodHistory').innerHTML=rows.length?'<table><thead><tr><th>Tanggal</th><th>Kalori</th><th>Selisih</th><th>Status</th><th></th></tr></thead><tbody>'+rows.map(([k,e])=>'<tr><td>'+shortDate(k)+' '+k.slice(0,4)+'</td><td>'+fmt(sum(e.foods))+' kkal</td><td>'+(balanceFor(k)==null?'—':signed(balanceFor(k))+' kkal')+'</td><td><span class="badge '+(e.complete?'complete':'')+'">'+(e.complete?'Lengkap':'Draf')+'</span></td><td><button class="btn tiny" data-food-date="'+k+'">Buka</button></td></tr>').join('')+'</tbody></table>':'<div class="empty">Riwayat muncul setelah kamu mencatat makanan.</div>';
+}
+function renderWeight(){
+ const all=listWeights(),last=all.at(-1),first=all[0],curr=all.filter(w=>w.date>=shift(date,-6)),prev=all.filter(w=>w.date>=shift(date,-13)&&w.date<shift(date,-6)),a=avg(curr.map(w=>w.kg)),b=avg(prev.map(w=>w.kg)),diff=a!=null&&b!=null&&curr.length>=2&&prev.length>=2?a-b:null;
+ setText('lastWeight',last?fmt(last.kg,1)+' kg':'—');setText('avgWeight',a!=null?fmt(a,1)+' kg':'—');setText('weightChange',last&&first?signed(last.kg-first.kg,1)+' kg':'—');setText('observedTrend',diff!=null?signed(diff,2)+' kg':'—');
+ setText('trendMessage',diff!=null?'Perubahan rerata 7 hari dibanding minggu sebelumnya: '+signed(diff,2)+' kg.':'Perbandingan rerata mingguan membutuhkan minimal 2 catatan di masing-masing minggu.');
+ const entry=state.weights[date];if(document.activeElement!==$('weightInput'))$('weightInput').value=entry?String(entry.kg).replace('.',','):'';if(document.activeElement!==$('weightNote'))$('weightNote').value=entry?.note||'';
+ const allRows=listWeights(today()).reverse();setText('weightCount',allRows.length+' catatan');$('weightHistory').innerHTML=allRows.length?'<table><thead><tr><th>Tanggal</th><th>Berat</th><th>Catatan</th><th>Aksi</th></tr></thead><tbody>'+allRows.map(w=>'<tr><td>'+shortDate(w.date)+' '+w.date.slice(0,4)+'</td><td>'+fmt(w.kg,1)+' kg</td><td class="note-small" title="'+escapeHtml(w.note)+'">'+escapeHtml(w.note||'—')+'</td><td><button class="btn tiny" data-weight-date="'+w.date+'">Edit</button> <button class="btn tiny danger" data-delete-weight="'+w.date+'">Hapus</button></td></tr>').join('')+'</tbody></table>':'<div class="empty">Belum ada catatan berat badan.</div>';
+}
+function drawWeight(canvasId,emptyId,range){
+ const canvas=$(canvasId),all=listWeights(),points=range?all.filter(p=>p.date>=shift(date,1-range)):all;
+ $(emptyId).hidden=!!points.length;$(emptyId).style.display=points.length?'none':'flex';canvas.style.display=points.length?'block':'none';if(!points.length)return;
+ const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);const c=canvas.getContext('2d');c.scale(dpr,dpr);
+ const pts=points.map(p=>({...p,avg:avg(all.filter(q=>q.date<=p.date&&q.date>=shift(p.date,-6)).map(q=>q.kg))}));
+ const values=pts.flatMap(p=>[p.kg,p.avg]),min=Math.min(...values),max=Math.max(...values),lo=Math.floor((min-.25)*2)/2,hi=Math.max(lo+1,Math.ceil((max+.25)*2)/2);
+ const start=Date.parse(pts[0].date),end=Date.parse(pts.at(-1).date),left=43,right=w-15,top=15,bottom=h-30;
+ const x=p=>end===start?(left+right)/2:left+(Date.parse(p.date)-start)/(end-start)*(right-left);const y=v=>top+(hi-v)/(hi-lo)*(bottom-top);
+ c.font='11px system-ui';c.textBaseline='middle';c.fillStyle='#796d80';c.strokeStyle='#efe5ed';c.lineWidth=1;
+ for(let i=0;i<5;i++){let v=lo+(hi-lo)*i/4,Y=y(v);c.beginPath();c.moveTo(left,Y);c.lineTo(right,Y);c.stroke();c.fillText(fmt(v,1),2,Y)}
+ function line(key,color,dash){c.strokeStyle=color;c.lineWidth=2.2;c.setLineDash(dash);c.beginPath();pts.forEach((p,i)=>i?c.lineTo(x(p),y(p[key])):c.moveTo(x(p),y(p[key])));c.stroke();c.setLineDash([])}
+ line('avg','#785caa',[5,4]);line('kg','#a94b79',[]);c.fillStyle='#a94b79';pts.forEach(p=>{c.beginPath();c.arc(x(p),y(p.kg),3,0,Math.PI*2);c.fill()});c.fillStyle='#796d80';c.textAlign='left';c.fillText(shortDate(pts[0].date),left,h-12);if(pts.length>1){c.textAlign='right';c.fillText(shortDate(pts.at(-1).date),right,h-12)}
+}
+function fillProfile(){
+ const p=state.profile;$('profileName').value=p?.name||'';$('profileAge').value=p?.age||'';$('profileSex').value=p?.sex||'';$('profileHeight').value=p?.height||'';$('profileWeight').value=p?.weight||listWeights(today()).at(-1)?.kg||'';$('profileActivity').value=String(p?.activity||1.2);$('useLatest').checked=p?.useLatest??true;$('specialCondition').checked=!!p?.special;
+}
+function renderProfile(){
+ const en=calculate(today());setText('profileBmi',en?fmt(en.bmi,1):'—');setText('profileBmiLabel',en?bmiCategory(en.bmi)[0]:'Indeks massa tubuh');setText('profileBmr',en?.bmr!=null?fmt(en.bmr)+' kkal':'—');setText('profileTdee',en?.tdee!=null?fmt(en.tdee)+' kkal':'—');setText('profileUsedWeight',en?fmt(en.kg,1)+' kg':'—');[...$('bmiScale').children].forEach((s,i)=>s.classList.toggle('selected',en&&bmiCategory(en.bmi)[1]===i));
+}
+function openFood(meal,id=null){
+ editFoodId=id;dialogDate=date;const f=id?getDay().foods.find(x=>x.id===id):null;if(id&&!f)return;
+ setText('foodDialogTitle',f?'Edit makanan':'Tambah makanan');setText('foodSubmit',f?'Simpan perubahan':'Simpan makanan');$('foodForm').reset();$('mealType').value=f?.meal||meal;$('foodName').value=f?.name||'';$('foodPortion').value=f?.portion||'';$('foodCalories').value=f?.cal??'';$('foodProtein').value=f?.protein??'';$('foodCarbs').value=f?.carbs??'';$('foodFat').value=f?.fat??'';$('foodDialog').showModal();$('foodName').focus();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.page)navigate(b.dataset.page);
+ if(b.dataset.go)navigate(b.dataset.go);
+ if(b.dataset.addFood)openFood(b.dataset.addFood);
+ if(b.dataset.editFood)openFood('Sarapan',b.dataset.editFood);
+ if(b.dataset.deleteFood&&confirm('Hapus catatan makanan ini?')){const d=ensureDay();d.foods=d.foods.filter(f=>f.id!==b.dataset.deleteFood);resetComplete(d);save('Makanan dihapus.')}
+ if(b.dataset.foodDate){setDate(b.dataset.foodDate);navigate('food')}
+ if(b.dataset.weightDate){setDate(b.dataset.weightDate);navigate('weight');$('weightInput').focus()}
+ if(b.dataset.deleteWeight&&confirm('Hapus berat badan tanggal '+shortDate(b.dataset.deleteWeight)+'?')){delete state.weights[b.dataset.deleteWeight];save('Catatan berat dihapus.')}
+ if(b.dataset.range!==undefined){weightRange=Number(b.dataset.range);document.querySelectorAll('[data-range]').forEach(x=>x.classList.toggle('active',x===b));render()}
+});
+$('prevDate').onclick=()=>setDate(shift(date,-1));$('nextDate').onclick=()=>setDate(shift(date,1));$('goToday').onclick=()=>setDate(today());$('selectedDate').onchange=e=>{if(validDate(e.target.value))setDate(e.target.value);else e.target.value=date};
+$('closeFood').onclick=()=>$('foodDialog').close();$('foodDialog').addEventListener('click',e=>{if(e.target===$('foodDialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
+$('foodForm').onsubmit=e=>{e.preventDefault();const name=$('foodName').value.trim(),cal=Number($('foodCalories').value),optional=id=>$(id).value===''?null:Number($(id).value);if(!name||!finite(cal,0,20000)){toast('Periksa nama dan jumlah kalori.');return}
+ const f={id:editFoodId||idGen(),meal:$('mealType').value,name,portion:$('foodPortion').value.trim(),cal,protein:optional('foodProtein'),carbs:optional('foodCarbs'),fat:optional('foodFat')};
+ const d=ensureDay(dialogDate);if(editFoodId)d.foods=d.foods.map(x=>x.id===editFoodId?f:x);else d.foods.push(f);resetComplete(d);$('foodDialog').close();save(editFoodId?'Makanan diperbarui.':'Makanan dicatat.');
+};
+$('dayComplete').onchange=e=>{const d=ensureDay();if(e.target.checked&&d.foods.length){d.complete=true;const en=calculate(date);d.energy=en?.tdee!=null?{tdee:en.tdee,bmr:en.bmr,bmi:en.bmi}:null;if(!d.energy)toast('Jurnal disimpan lengkap; estimasi energi belum tersedia.')}else resetComplete(d);save('Status jurnal diperbarui.')};
+$('journalForm').onsubmit=e=>{e.preventDefault();const d=ensureDay();d.activity=$('activityNote').value.trim();d.note=$('dailyNote').value.trim();save('Catatan harian disimpan.')};
+$('weightForm').onsubmit=e=>{e.preventDefault();const kg=numberInput('weightInput');if(!finite(kg,25,300)){toast('Masukkan berat yang valid (contoh 55,5).');return}state.weights[date]={kg,note:$('weightNote').value.trim()};save('Berat badan disimpan.')};
+$('waterPlus').onclick=()=>{const d=ensureDay();d.water=Math.min(20000,d.water+250);save()};$('waterMinus').onclick=()=>{const d=ensureDay();d.water=Math.max(0,d.water-250);save()};
+$('profileForm').onsubmit=e=>{e.preventDefault();const age=Number($('profileAge').value),height=numberInput('profileHeight'),weight=numberInput('profileWeight'),sex=$('profileSex').value,activity=Number($('profileActivity').value);if(!Number.isInteger(age)||!finite(age,20,100)||!finite(height,100,250)||!finite(weight,25,300)||!['female','male'].includes(sex)||![1.2,1.4,1.6,1.8,2].includes(activity)){toast('Periksa usia, tinggi, berat, dan pilihan profil.');return}
+ state.profile={name:$('profileName').value.trim(),sex,age,height,weight,activity,useLatest:$('useLatest').checked,special:$('specialCondition').checked};save('Profil disimpan. Estimasi diperbarui.');fillProfile();
+};
+function download(name,content,mime){let url=URL.createObjectURL(new Blob([content],{type:mime}));let a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('exportJson').onclick=()=>download('slimmy-backup-'+today()+'.json',JSON.stringify(state,null,2),'application/json');
+$('exportCsv').onclick=()=>{const dates=[...new Set([...Object.keys(state.days),...Object.keys(state.weights)])].sort(),csv=[['Tanggal','Kalori tercatat (kkal)','Status jurnal','Estimasi TDEE saat final (kkal)','Selisih tercatat (kkal)','Berat (kg)','Air (ml)'],...dates.map(k=>{const d=getDay(k),b=balanceFor(k);return[k,d.foods.length?sum(d.foods):'',d.foods.length?(d.complete?'lengkap':'draf'):'',d.energy&&!state.profile?.special?Math.round(d.energy.tdee):'',b==null?'':Math.round(b),state.weights[k]?.kg??'',d.water]})].map(r=>r.join(',')).join('\r\n');download('slimmy-riwayat-'+today()+'.csv','\uFEFF'+csv,'text/csv;charset=utf-8')};
+$('importJson').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{if(file.size>10*1024*1024)throw Error('File terlalu besar.');const imported=sanitize(JSON.parse(await file.text()));if(!confirm('Pulihkan backup dan ganti semua data Slimmy saat ini?'))return;state=imported;save('Backup berhasil dipulihkan.');fillProfile()}catch(err){toast('Backup tidak valid. Data saat ini tidak diubah.')}};
+$('clearAll').onclick=()=>{if(!confirm('Hapus semua profil dan catatan pada browser ini? Tindakan ini tidak bisa dibatalkan tanpa backup.'))return;state=fresh();try{localStorage.removeItem(LEGACY)}catch(e){}save('Semua data dihapus.');fillProfile()};
+window.addEventListener('resize',()=>{if(page==='dashboard')drawWeight('miniWeight','miniEmpty',30);if(page==='weight')drawWeight('weightChart','weightEmpty',weightRange)});
+load();fillProfile();render();if(migrated)toast(migrated+' catatan berat lama berhasil dimigrasikan.');
+</script>
+</body>
+</html>
