@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f9f5f8">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Slimmy">
 <title>Slimmy 3.0 — Jurnal nutrisi & kesehatan</title>
 <style>
 :root{--bg:#f9f5f8;--paper:#fff;--ink:#312435;--muted:#796d80;--line:#efe5ed;--accent:#a94b79;--accent-dark:#89345e;--rose:#f8e4ee;--lilac:#eee8fa;--lav:#785caa;--sage:#e7f1e9;--green:#47795c;--shadow:0 3px 16px #58314b07;--r:20px;--sidebar:245px;color-scheme:light;font:15px/1.5 "Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
@@ -142,6 +146,20 @@ body{background:var(--bg);transition:background .2s,color .2s}.sidebar{padding:2
  .insight-bar-row{grid-template-columns:74px minmax(0,1fr) 35px;gap:7px}.insight-period{gap:3px}
 }
 @media(prefers-reduced-motion:reduce){.mascot-tap.playing .welcome-art{animation:none}.mascot-tap:hover .welcome-art{transform:none}.mascot-tap .welcome-art{transition:none}}
+
+/* PWA installation and offline status */
+.pwa-mini{display:flex;align-items:center;gap:12px;padding:13px 16px;margin-bottom:16px;min-width:0}
+.pwa-icon-box{flex:none;display:flex;align-items:center}
+.pwa-icon{display:block;width:45px;height:45px;object-fit:cover;border-radius:13px;flex:none;border:1px solid var(--line)}
+.pwa-copy{flex:1;min-width:0}.pwa-copy h3{font-size:14px;margin-bottom:3px}.pwa-copy p{line-height:1.4}
+.pwa-settings{margin:14px 0}.pwa-settings-title{display:flex;align-items:center;gap:12px;min-width:0}.pwa-settings .cardhead{align-items:center;flex-wrap:wrap;gap:9px}
+.pwa-status-line{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0;font-size:13px}.pwa-status-line strong{text-align:right;max-width:60%;overflow-wrap:anywhere}
+.pwa-help-hero{display:flex;align-items:center;gap:12px;margin:10px 0}.pwa-icon-large{width:68px;height:68px;border-radius:18px}
+.pwa-guide{display:grid;gap:9px;margin-top:12px;max-height:42vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--accent) var(--bg)}
+.pwa-guide>div{background:var(--bg);border:1px solid var(--line);padding:10px 12px;border-radius:10px}.pwa-guide h3{font-size:14px;margin:0 0 4px}.pwa-guide p{font-size:13px;line-height:1.5;color:var(--muted);margin:0}
+@media(max-width:580px){.pwa-mini{padding:11px;gap:8px;margin-bottom:11px}.pwa-icon{width:38px;height:38px;border-radius:11px}.pwa-icon-large{width:62px;height:62px;border-radius:16px}.pwa-mini .btn{font-size:11px;padding:8px}.pwa-mini .hint{font-size:11px}.pwa-settings-title{gap:9px}}
+@media print{.pwa-mini,.pwa-settings,#pwaHelp{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -175,6 +193,8 @@ body{background:var(--bg);transition:background .2s,color .2s}.sidebar{padding:2
  <button type="button" class="btn tiny soft" id="mascotHello" aria-label="Minta pesan baru dari Momo">Sapa Momo</button>
 </div>
 <article class="card insight-preview"><div class="insight-preview-copy"><div class="kicker">HEALTH INSIGHTS</div><h2>Pahami pola catatanmu</h2><p class="sub" id="insightPreview">Lihat ringkasan nutrisi dari catatan yang sudah kamu isi.</p></div><button class="btn primary" data-go="insights">Lihat insights</button></article>
+<article class="card pwa-mini" id="pwaDashboardCard"><div class="pwa-icon-box"><img src="./icon-192.png" alt="" class="pwa-icon"></div><div class="pwa-copy"><h3>Pasang Slimmy di HP</h3><p class="hint" id="pwaMiniStatus">Gunakan seperti aplikasi, dengan catatan tetap di perangkat.</p></div><button class="btn soft tiny" type="button" data-install-app>Instal aplikasi</button></article>
+
 <div class="quick-actions"><button class="quick-action" data-go="food"><span class="item-icon">🍓</span><div><strong>Makanan</strong><small>Jurnal &amp; favorit</small></div></button><button class="quick-action" data-go="fitness"><span class="item-icon sage">🏃</span><div><strong>Olahraga</strong><small>Catat latihan</small></div></button><button class="quick-action" data-go="weight"><span class="item-icon lilac">⚖</span><div><strong>Progres tubuh</strong><small>Berat &amp; ukuran</small></div></button><button class="quick-action" data-go="cycle"><span class="item-icon">🌷</span><div><strong>Siklus</strong><small>Menstruasi &amp; gejala</small></div></button></div>
   <div class="grid metrics">
     <article class="card metric"><div class="metrichead">Kalori tercatat<span class="metricicon">◉</span></div><div class="value num" id="metricCal">—</div><div class="hint" id="metricCalSub">Belum ada makanan dicatat</div></article>
@@ -277,7 +297,9 @@ body{background:var(--bg);transition:background .2s,color .2s}.sidebar{padding:2
  <div class="bmi-scale" id="bmiScale"><span></span><span></span><span></span><span></span></div><p class="hint smallgap">BMI adalah alat skrining, bukan diagnosis atau ukuran langsung lemak tubuh.</p><div class="info smallgap">Angka estimasi bukan batas makan, target kalori, atau saran penurunan berat badan. Gunakan sebagai referensi umum dan konsultasikan kebutuhan pribadi dengan tenaga kesehatan.</div>
  <details class="smallgap"><summary class="sub">Metode &amp; sumber perhitungan</summary><ul class="source-list"><li><a href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html" target="_blank" rel="noopener">CDC: kategori BMI dewasa 20+</a>.</li><li><a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener">Mifflin–St Jeor: estimasi energi saat istirahat</a>; TDEE = estimasi energi istirahat × faktor aktivitas pilihan.</li><li><a href="https://www.andeal.org/template.cfm?key=4341&amp;template=guide_summary" target="_blank" rel="noopener">Academy of Nutrition and Dietetics: estimasi energi &amp; faktor aktivitas</a>.</li><li><a href="https://pubmed.ncbi.nlm.nih.gov/17848938/" target="_blank" rel="noopener">Hall: keterbatasan ekuivalen energi per kg</a>. Perubahan berat nyata tidak linear; cairan, komposisi tubuh dan adaptasi tubuh berpengaruh.</li></ul></details></article>
  </div>
- <article class="card"><div class="cardhead"><div><h2>Backup &amp; privasi</h2><p class="sub">Tanpa database, tanpa akun, dan tanpa sinkronisasi internet.</p></div></div><div class="info" id="dataInfo">Data disimpan menggunakan localStorage di browser ini. Menghapus data situs, berganti perangkat atau membuka mode privat dapat menghilangkan akses ke data. Buat backup secara berkala.</div><div class="dataactions"><button id="exportJson" class="btn primary">Unduh backup JSON</button><button id="importJson" class="btn">Pulihkan backup</button><button id="exportCsv" class="btn">Unduh ringkasan CSV</button><input id="importFile" type="file" accept=".json,application/json" hidden></div><div class="danger-zone"><button id="clearAll" class="btn danger">Hapus semua data</button><p class="hint smallgap">Pulihkan backup menggantikan data saat ini setelah konfirmasi. Cadangkan dulu jika ada catatan penting.</p></div></article>
+ <article class="card pwa-settings" id="pwaSettings"><div class="cardhead"><div class="pwa-settings-title"><img src="./icon-192.png" class="pwa-icon" alt="Ikon Momo"><div><h2>Aplikasi Slimmy</h2><p class="sub">Instal PWA &amp; gunakan offline</p></div></div><button type="button" class="btn primary" data-install-app>Instal aplikasi</button></div><div class="pwa-status-line"><span>Status internet</span><strong id="pwaNetworkStatus">—</strong></div><div class="pwa-status-line"><span>Cache offline</span><strong id="pwaOfflineStatus" aria-live="polite">Memeriksa…</strong></div><div class="pwa-status-line"><span>Mode aplikasi</span><strong id="pwaInstallStatus">Browser</strong></div><p class="hint smallgap" id="pwaStatusDetails">Buka Slimmy melalui HTTPS dan tunggu hingga cache siap sebelum mencoba offline.</p><div class="info smallgap">Catatan kesehatan tetap tersimpan di perangkat. Sebelum memasang aplikasi, unduh backup JSON. Jika aplikasi terpasang terlihat kosong, pulihkan backup melalui menu ini. Tidak ada sinkronisasi atau akun cloud.</div><button type="button" class="btn tiny smallgap" id="pwaCheckBtn">Periksa kesiapan offline</button></article>
+
+<article class="card"><div class="cardhead"><div><h2>Backup &amp; privasi</h2><p class="sub">Tanpa database, tanpa akun, dan tanpa sinkronisasi internet.</p></div></div><div class="info" id="dataInfo">Data disimpan menggunakan localStorage di browser ini. Menghapus data situs, berganti perangkat atau membuka mode privat dapat menghilangkan akses ke data. Buat backup secara berkala.</div><div class="dataactions"><button id="exportJson" class="btn primary">Unduh backup JSON</button><button id="importJson" class="btn">Pulihkan backup</button><button id="exportCsv" class="btn">Unduh ringkasan CSV</button><input id="importFile" type="file" accept=".json,application/json" hidden></div><div class="danger-zone"><button id="clearAll" class="btn danger">Hapus semua data</button><p class="hint smallgap">Pulihkan backup menggantikan data saat ini setelah konfirmasi. Cadangkan dulu jika ada catatan penting.</p></div></article>
 </section>
 <div class="footer">Slimmy 3.0 · Catatan personal, bukan diagnosis atau pengganti nasihat medis.</div>
 </main>
@@ -294,6 +316,8 @@ body{background:var(--bg);transition:background .2s,color .2s}.sidebar{padding:2
 </div><label class="checkbox" id="saveFavoriteRow"><input id="saveAsFavorite" type="checkbox"><span>Simpan juga ke My Food Library</span></label><p class="hint">Masukkan kalori dan makro sesuai porsi yang dimakan (misalnya dari label atau sumber nutrisi tepercaya).</p><button type="submit" class="btn primary" id="foodSubmit">Simpan makanan</button></form></dialog>
 <dialog id="copyDialog" class="dialog"><div class="dialoghead"><h2>Salin makanan</h2><button type="button" class="btn ghost" data-close="copyDialog" aria-label="Tutup">×</button></div><form id="copyForm" class="form"><p class="sub" id="copyTo"></p><label class="field">Tanggal asal<select id="copyDate" required></select></label><label class="field">Waktu makan<select id="copyMeal"><option value="all">Semua waktu makan</option><option>Sarapan</option><option>Makan siang</option><option>Makan malam</option><option>Camilan</option></select></label><div id="copyPreview" class="info"></div><button class="btn primary">Salin ke tanggal ini</button><p class="hint">Makanan akan ditambahkan, bukan menggantikan catatan yang sudah ada. Status jurnal kembali belum lengkap.</p></form></dialog>
 <dialog id="moreDialog" class="dialog"><div class="dialoghead"><h2>Menu Slimmy</h2><button class="btn ghost" data-close="moreDialog" aria-label="Tutup">×</button></div><div class="more-nav"><button class="btn" data-go="fitness">🏃 Olahraga</button><button class="btn" data-go="cycle">🌷 Menstruasi</button><button class="btn" data-go="insights">✧ Health Insights</button><button class="btn" data-go="reports">📊 Laporan</button><button class="btn" data-go="profile">⚙ Profil &amp; data</button></div></dialog>
+<dialog id="pwaHelp" class="dialog"><div class="dialoghead"><h2>Pasang Slimmy</h2><button class="btn ghost" type="button" data-close="pwaHelp" aria-label="Tutup">×</button></div><div class="pwa-help-hero"><img src="./icon-192.png" alt="Momo" class="pwa-icon pwa-icon-large"><div><strong>Slimmy</strong><p class="hint">Jurnal kesehatan personal</p></div></div><p class="info smallgap" id="pwaGuideMessage">Jika dialog instal browser belum tersedia, gunakan menu browser.</p><div class="pwa-guide"><div><h3>Android (Chrome)</h3><p>Buka menu ⋮ → pilih <strong>Instal aplikasi</strong> atau <strong>Tambahkan ke layar utama</strong>, lalu konfirmasi.</p></div><div><h3>iPhone / iPad (Safari)</h3><p>Ketuk tombol Bagikan → pilih <strong>Tambahkan ke Layar Utama</strong> dan ketuk Tambah.</p></div><div><h3>Laptop (Chrome / Edge)</h3><p>Pilih ikon instal di bilah alamat, atau cari pilihan instal aplikasi di menu browser.</p></div></div><p class="hint smallgap">Nama menu dan dukungan berbeda menurut browser. Backup JSON dulu jika data yang tersimpan penting.</p></dialog>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 'use strict';
@@ -662,7 +686,125 @@ function mascotOnSave(msg){if(!msg)return;if(!/tersimpan|disimpan|dicatat|diperb
 $('mascotTap').addEventListener('click',greetMascot);$('mascotHello').addEventListener('click',greetMascot);
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-insight-days]');if(!b)return;const n=Number(b.dataset.insightDays);if(n===7||n===30){insightDays=n;renderInsights()}});
 
+
+// PWA features are independent of the private localStorage journal.
+let deferredPwaPrompt=null, pwaRegistration=null, pwaCacheReady=false, pwaStarting=false, pwaMessage='', pwaInstalled=false;
+function isPwaStandalone(){
+  return pwaInstalled || window.matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+}
+function pwaOfflineSupported(){
+  return window.isSecureContext && 'serviceWorker' in navigator;
+}
+function refreshPwaUI(){
+  const standalone=isPwaStandalone(),online=navigator.onLine!==false;
+  $('pwaDashboardCard').hidden=standalone;
+  $('pwaDashboardCard').style.display=standalone?'none':'flex';
+  document.querySelectorAll('[data-install-app]').forEach(b=>{
+    b.textContent=standalone?'Sudah terpasang':deferredPwaPrompt?'Instal aplikasi':'Cara instal';
+    b.disabled=standalone;
+  });
+  setText('pwaNetworkStatus',online?'Terhubung':'Offline');
+  setText('pwaOfflineStatus',pwaCacheReady?'Siap offline':pwaStarting?'Menyiapkan…':'Belum siap');
+  setText('pwaInstallStatus',standalone?'Terpasang / standalone':'Browser');
+  setText('pwaMiniStatus',pwaCacheReady?'Cache offline siap. Data tetap di perangkat.':'Pasang di layar utama dan siapkan akses offline.');
+  setText('pwaStatusDetails',pwaCacheReady?'File aplikasi sudah tersedia di cache. Kamu bisa mencatat tanpa internet; penyimpanan lokal tetap digunakan.':pwaMessage||'Buka melalui HTTPS dan tunggu hingga cache siap.');
+  $('pwaCheckBtn').disabled=pwaStarting;
+}
+function showPwaGuide(message=''){
+  setText('pwaGuideMessage',message||'Jika dialog instal belum tersedia, ikuti cara untuk browser yang kamu gunakan.');
+  if(!$('pwaHelp').open)$('pwaHelp').showModal();
+}
+async function requestPwaInstall(){
+  if(isPwaStandalone())return;
+  if(deferredPwaPrompt){
+    const promptEvent=deferredPwaPrompt;deferredPwaPrompt=null;
+    try{
+      await promptEvent.prompt();
+      const choice=await promptEvent.userChoice;
+      if(choice?.outcome==='accepted')toast('Permintaan instalasi diterima browser.');
+    }catch(_){showPwaGuide('Prompt instal tidak dapat dibuka. Coba melalui menu browser.')}
+    refreshPwaUI();return;
+  }
+  showPwaGuide(pwaOfflineSupported()?'Prompt instal otomatis belum tersedia. Kamu juga dapat menggunakan menu browser.':'Buka alamat GitHub Pages melalui HTTPS di browser yang mendukung PWA; jangan membuka file HTML secara langsung.');
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPwaPrompt=e;refreshPwaUI()});
+window.addEventListener('appinstalled',()=>{deferredPwaPrompt=null;pwaInstalled=true;refreshPwaUI();toast('Slimmy telah dipasang oleh browser.')});
+window.addEventListener('online',refreshPwaUI);
+window.addEventListener('offline',refreshPwaUI);
+const displayModeQuery=window.matchMedia('(display-mode: standalone)');
+if(displayModeQuery.addEventListener)displayModeQuery.addEventListener('change',refreshPwaUI);
+document.addEventListener('click',e=>{if(e.target.closest('button[data-install-app]'))requestPwaInstall()});
+
+function askWorkerCache(worker,repair=false){
+  return new Promise(resolve=>{
+    if(!worker||typeof MessageChannel==='undefined'){resolve(false);return;}
+    const channel=new MessageChannel();
+    const finish=ready=>{clearTimeout(timer);channel.port1.close();resolve(Boolean(ready))};
+    const timer=setTimeout(()=>finish(false),repair?15000:5000);
+    channel.port1.onmessage=e=>{if(e.data?.type==='SLIMMY_CACHE_STATUS')finish(e.data.ready)};
+    try{worker.postMessage({type:repair?'SLIMMY_CACHE_REPAIR':'SLIMMY_CACHE_STATUS'},[channel.port2])}catch(_){finish(false)}
+  });
+}
+async function checkPwaCache(repair=false){
+  const worker=pwaRegistration?.active||navigator.serviceWorker?.controller;
+  if(!worker){pwaCacheReady=false;return false;}
+  pwaCacheReady=await askWorkerCache(worker,repair);
+  if(!pwaCacheReady)pwaMessage='Cache belum lengkap atau telah dibersihkan. Hubungkan internet, lalu tekan Periksa kesiapan offline.';
+  return pwaCacheReady;
+}
+function watchPwaWorker(worker){
+  if(!worker)return;
+  const sync=async()=>{
+    if(worker.state==='activated'){
+      await checkPwaCache();pwaStarting=false;refreshPwaUI();
+    }else if(worker.state==='redundant'&&!pwaRegistration?.active){
+      pwaStarting=false;pwaCacheReady=false;pwaMessage='File offline belum berhasil dimuat. Pastikan semua file PWA dipublikasikan di folder yang sama.';refreshPwaUI();
+    }
+  };
+  worker.addEventListener('statechange',sync);sync();
+}
+async function preparePwa(){
+  if(pwaStarting)return;
+  if(!pwaOfflineSupported()){
+    pwaMessage='Buka URL HTTPS di GitHub Pages agar pemasangan dan offline tersedia.';pwaCacheReady=false;refreshPwaUI();return;
+  }
+  pwaStarting=true;pwaMessage='Menyiapkan file aplikasi…';refreshPwaUI();
+  try{
+    pwaRegistration=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+    pwaRegistration.addEventListener('updatefound',()=>watchPwaWorker(pwaRegistration.installing));
+    watchPwaWorker(pwaRegistration.installing||pwaRegistration.waiting);
+    // Check an already-active worker immediately.
+    if(pwaRegistration.active){await checkPwaCache();pwaStarting=false;refreshPwaUI();return;}
+    // ready may wait until installation succeeds. Release the UI if it takes a long time.
+    const timeout=new Promise(resolve=>setTimeout(()=>resolve(null),12000));
+    const ready=await Promise.race([navigator.serviceWorker.ready,timeout]);
+    if(ready){pwaRegistration=ready;await checkPwaCache();}
+    else if(!pwaRegistration.active)pwaMessage='Belum siap. Tunggu deployment selesai, pastikan internet aktif, lalu periksa lagi.';
+  }catch(_){
+    pwaMessage='Service worker belum tersedia. Pastikan sw.js, manifest.json dan kedua ikon sudah diupload lewat HTTPS.';
+    pwaCacheReady=false;
+  }finally{
+    pwaStarting=false;refreshPwaUI();
+  }
+}
+$('pwaCheckBtn').addEventListener('click',async()=>{
+  if(pwaStarting)return;
+  if(pwaRegistration?.active){
+    pwaStarting=true;refreshPwaUI();
+    try{
+      await checkPwaCache();
+      if(!pwaCacheReady&&navigator.onLine!==false){
+        await checkPwaCache(true);
+      }
+    }catch(_){pwaMessage='Offline belum dapat diperiksa. Sambungkan internet dan muat ulang.'}
+    finally{pwaStarting=false;refreshPwaUI()}
+  }else preparePwa();
+});
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('controllerchange',async()=>{await checkPwaCache();pwaStarting=false;refreshPwaUI()});
+refreshPwaUI();
+
 load();fillProfile();resetNewForms();render();if(migrated)toast(migrated+' catatan berat lama berhasil dimigrasikan.');
+preparePwa();
 </script>
 </body>
 </html>
